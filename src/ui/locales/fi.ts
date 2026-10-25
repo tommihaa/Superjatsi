@@ -374,7 +374,7 @@ export const fi = {
   nextInOrder: "seuraava täytettävä rivi",
   cellCommitLabel: (row: string, col: string, score: number) =>
     score > 0
-      ? `Kirjaa ${row}, sarake ${col}: ${score} pistettä`
+      ? `Kirjaa ${row}, sarake ${col}: ${score} ${score === 1 ? "piste" : "pistettä"}`
       : `Polta ${row}, sarake ${col}`,
   maxScore: "Kategorian maksimipisteet",
   bonus: "Bonus",
@@ -389,7 +389,7 @@ export const fi = {
 
   // Game over
   gameOver: "Peli päättyi",
-  soloResult: (score: number) => `Tulos: ${score} pistettä`,
+  soloResult: (score: number) => `Tulos: ${score} ${score === 1 ? "piste" : "pistettä"}`,
   playAgain: "Pelaa uudelleen",
   backToMenu: "Valikkoon",
   downloadImage: "Lataa kuva tuloksesta",

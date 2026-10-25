@@ -195,3 +195,28 @@ describe("meta-kuvaus ja manifest seuraavat kieltä", () => {
     for (const lang of LANGS) expect(sw, lang).toContain(`"${manifestHref(lang)}"`);
   });
 });
+
+// Yksikön taivutus (0.23.5): NVDA luki "1 pistettä", koska luku ja partitiivi olivat
+// kiinteästi samassa merkkijonossa. Ruotsin "poäng" on sama yksikössä ja monikossa.
+describe("pistemäärän yksikkö", () => {
+  it("suomi: 1 piste, 2 pistettä", () => {
+    expect(fi.cellCommitLabel("Ykköset", "II", 1)).toBe("Kirjaa Ykköset, sarake II: 1 piste");
+    expect(fi.cellCommitLabel("Ykköset", "II", 2)).toBe("Kirjaa Ykköset, sarake II: 2 pistettä");
+    expect(fi.soloResult(1)).toBe("Tulos: 1 piste");
+    expect(fi.soloResult(2)).toBe("Tulos: 2 pistettä");
+  });
+
+  it("englanti: 1 point, 2 points", () => {
+    expect(en.cellCommitLabel("Ones", "II", 1)).toBe("Score Ones, column II: 1 point");
+    expect(en.cellCommitLabel("Ones", "II", 2)).toBe("Score Ones, column II: 2 points");
+    expect(en.soloResult(1)).toBe("Result: 1 point");
+    expect(en.soloResult(2)).toBe("Result: 2 points");
+  });
+
+  it("ruotsi: 1 poäng, 2 poäng", () => {
+    expect(sv.cellCommitLabel("Ettor", "II", 1)).toBe("Skriv in Ettor, kolumn II: 1 poäng");
+    expect(sv.cellCommitLabel("Ettor", "II", 2)).toBe("Skriv in Ettor, kolumn II: 2 poäng");
+    expect(sv.soloResult(1)).toBe("Resultat: 1 poäng");
+    expect(sv.soloResult(2)).toBe("Resultat: 2 poäng");
+  });
+});

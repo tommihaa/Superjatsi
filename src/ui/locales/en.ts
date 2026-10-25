@@ -349,7 +349,7 @@ export const en: Strings = {
   },
   nextInOrder: "next row to fill",
   cellCommitLabel: (row: string, col: string, score: number) =>
-    score > 0 ? `Score ${row}, column ${col}: ${score} points` : `Scratch ${row}, column ${col}`,
+    score > 0 ? `Score ${row}, column ${col}: ${score} ${score === 1 ? "point" : "points"}` : `Scratch ${row}, column ${col}`,
   maxScore: "Maximum score of the category",
   bonus: "Bonus",
   bonusInfo: (threshold: number, value: number) =>
@@ -363,7 +363,7 @@ export const en: Strings = {
 
   // Game over
   gameOver: "Game over",
-  soloResult: (score: number) => `Result: ${score} points`,
+  soloResult: (score: number) => `Result: ${score} ${score === 1 ? "point" : "points"}`,
   playAgain: "Play again",
   backToMenu: "To menu",
   downloadImage: "Download result image",

@@ -3,6 +3,13 @@
 Kaikki merkittävät muutokset kirjataan tähän. Muoto noudattaa löyhästi
 [Keep a Changelog](https://keepachangelog.com/) -periaatetta. Versiointi: [SemVer](https://semver.org/).
 
+## [0.23.5] – 2026-10-25
+
+### Korjattu
+- **Yksi piste on "1 piste".** Ruudunlukija luki solun nimen muodossa "Kirjaa Ykköset, sarake
+  II: 1 pistettä", ja tuloksessa oli sama virhe. Nyt suomeksi "1 piste" ja englanniksi
+  "1 point". Ruotsin "1 poäng" oli jo oikein. Havainto Lausu-lisäosan NVDA-ajosta 25.10.2026.
+
 ## [0.23.4] – 2026-10-20
 
 ### Muutettu
