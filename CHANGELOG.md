@@ -3,6 +3,12 @@
 Kaikki merkittävät muutokset kirjataan tähän. Muoto noudattaa löyhästi
 [Keep a Changelog](https://keepachangelog.com/) -periaatetta. Versiointi: [SemVer](https://semver.org/).
 
+## [0.23.6] – 2026-12-22
+
+### Korjattu
+- **Säännöt-napin merkki on 📜.** Säännöt (`i`) ja Tietoja (`ℹ`) olivat yläpalkissa vierekkäin
+  lähes samalla merkillä. Sama merkki on Itun Säännöt-napissa.
+
 ## [0.23.5] – 2026-10-25
 
 ### Korjattu

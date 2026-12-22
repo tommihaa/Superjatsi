@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.23.6",
+    date: "22.12.2026",
+    items: [
+      "Säännöt löytyvät nyt yläpalkin 📜-napista. Aiemmin napissa oli i-kirjain, ja se sekoittui viereiseen Tietoja-nappiin (ℹ).",
+    ],
+  },
+  {
     version: "0.23.3",
     date: "15.10.2026",
     items: [

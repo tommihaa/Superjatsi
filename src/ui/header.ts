@@ -9,7 +9,7 @@ export class AppHeader extends HTMLElement {
       <header class="app-header">
         <h1>${T.title}</h1>
         <div class="header-btns">
-          <button class="icon-btn" data-act="rules" title="${T.rules}" aria-label="${T.rules}">i</button>
+          <button class="icon-btn" data-act="rules" title="${T.rules}" aria-label="${T.rules}">📜</button>
           <button class="icon-btn" data-act="about" title="${T.about}" aria-label="${T.about}">ℹ</button>
           <button class="icon-btn" data-act="scores" title="${T.highscores}" aria-label="${T.highscores}">🏆</button>
           <button class="icon-btn" data-act="settings" title="${T.settings}" aria-label="${T.settings}">⚙</button>
