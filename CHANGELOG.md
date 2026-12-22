@@ -3,6 +3,12 @@
 Kaikki merkittävät muutokset kirjataan tähän. Muoto noudattaa löyhästi
 [Keep a Changelog](https://keepachangelog.com/) -periaatetta. Versiointi: [SemVer](https://semver.org/).
 
+## [0.23.7] – 2026-12-22
+
+### Korjattu
+- **Offline toimii heti ensimmäisen avauksen jälkeen.** Sovellus tallentui kokonaan vasta
+  toisella verkkokäynnillä, ja sitä ennen offline-avaus oli tyhjä ruutu.
+
 ## [0.23.6] – 2026-12-22
 
 ### Korjattu

@@ -23,9 +23,19 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    precache().then(() => self.skipWaiting())
   );
 });
+
+// Ensimmäinen avaus ei kulje SW:n kautta, joten sivun lataamat hashatut assetit jäisivät
+// tallentamatta ja offline-avaus olisi tyhjä ruutu toiseen verkkokäyntiin asti (mitattu
+// 22.12.2026). Nimet luetaan tallennetusta sivusta, koska ne vaihtuvat joka buildissa.
+async function precache() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(APP_SHELL);
+  const html = await (await cache.match("/index.html")).text();
+  await cache.addAll([...new Set(html.match(/\/assets\/[^"']+/g) || [])]);
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -57,7 +67,7 @@ self.addEventListener("fetch", (event) => {
 
   // Muut resurssit → cache-first.
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res && res.ok && res.type === "basic") {

@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.23.7",
+    date: "22.12.2026",
+    items: [
+      "Peli toimii ilman verkkoa heti ensimmäisen avauksen jälkeen. Aiemmin se piti avata verkossa kahdesti.",
+    ],
+  },
+  {
     version: "0.23.6",
     date: "22.12.2026",
     items: [
