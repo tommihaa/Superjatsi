@@ -21,6 +21,7 @@ import { GamePersistence } from "../domain/storage";
 import type { DiceCount } from "../domain/types";
 import { LANGS, LANG_NAMES, T, getLang, resolveInitialLang, setLang } from "./strings";
 import { CHANGELOG } from "./changelog";
+import { markVersionSeen } from "./version-badge";
 import { findTerm } from "./glossary";
 import { glossaryListHtml, rulesListHtml, termNoteHtml } from "./glossary-view";
 import { buildView, type GameView } from "./view";
@@ -62,6 +63,8 @@ const ROLL_COOLDOWN_MS = 400;
 export class App extends HTMLElement {
   private game: GameState | null = null;
   private overlay: Overlay = null;
+  /** Avattiinko muutosloki Tiedoista (Takaisin-nappi) vai aloitusnäytön versiosta. */
+  private changelogFromAbout = false;
   private readonly persistence = new GamePersistence(window.localStorage);
   private readonly highscores = new HighscoreStore(window.localStorage);
   private readonly averages = new AverageStore(window.localStorage);
@@ -175,6 +178,7 @@ export class App extends HTMLElement {
     });
     this.addEventListener("open-rules", () => this.setOverlay("rules"));
     this.addEventListener("open-about", () => this.setOverlay("about"));
+    this.addEventListener("open-changelog", () => this.setOverlay("changelog"));
     this.addEventListener("open-highscores", () => this.setOverlay("scores"));
     this.addEventListener("open-settings", () => this.setOverlay("settings"));
     this.addEventListener("set-lang", (e) => this.changeLang((e as CustomEvent).detail.lang as Lang));
@@ -358,7 +362,10 @@ export class App extends HTMLElement {
   }
 
   private setOverlay(o: Overlay): void {
+    // Aloitusnäytöltä avatulla lokilla ei ole näkymää johon palata.
+    this.changelogFromAbout = o === "changelog" && this.overlay === "about";
     this.overlay = o;
+    if (o === "changelog") markVersionSeen();
     // Välilehtivalinta ei säily overlayn sulkemisen yli — seuraava avaus
     // palaa oletukseen (pelin variantti tai 6).
     if (o !== "scores") this.hsTab = null;
@@ -563,7 +570,7 @@ export class App extends HTMLElement {
   }
 
   /** Muutosloki pelaajan kielellä (data changelog.ts:ssä, uusin ensin).
-   *  Avataan Tietoja-näkymän versioleiman vierestä; Takaisin palaa Tietoja-näkymään. */
+   *  Avataan Tietoja-näkymästä tai aloitusnäytön versiosta; Takaisin näkyy vain edellisessä. */
   private changelogOverlay(): HTMLElement {
     const esc = (s: string) =>
       s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
@@ -575,7 +582,7 @@ export class App extends HTMLElement {
     const ov = this.overlayEl(
       `<h2>${esc(T.changelog)}</h2><p class="cl-intro">${esc(T.changelogIntro)}</p>${entries}
        <div class="actions">
-         <button class="secondary" data-act="back">${T.backToAbout}</button>
+         ${this.changelogFromAbout ? `<button class="secondary" data-act="back">${T.backToAbout}</button>` : ""}
          <button class="primary" data-close="x">${T.close}</button>
        </div>`,
       true,

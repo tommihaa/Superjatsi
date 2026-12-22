@@ -3,6 +3,13 @@
 Kaikki merkittävät muutokset kirjataan tähän. Muoto noudattaa löyhästi
 [Keep a Changelog](https://keepachangelog.com/) -periaatetta. Versiointi: [SemVer](https://semver.org/).
 
+## [0.24.0] – 2026-12-22
+
+### Lisätty
+- **Versionumero avaa muutoslokin.** Linkki on aloitusnäytön versiossa. Kun peli on päivittynyt,
+  version ympärillä on purppura kehys, kunnes loki on avattu. Sama tapa kuin
+  Anti-Backgammonissa ja DG Androidissa.
+
 ## [0.23.7] – 2026-12-22
 
 ### Korjattu

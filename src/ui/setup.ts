@@ -1,5 +1,6 @@
 import { LANGS, LANG_NAMES, T, getLang } from "./strings";
 import type { DiceCount } from "../domain/types";
+import { versionBadgeAttrs } from "./version-badge";
 
 // Versioleima: Vite `define` syöttää nämä build-aikana (ks. vite.config.ts).
 declare const __APP_VERSION__: string;
@@ -94,6 +95,7 @@ export class Setup extends HTMLElement {
         : `<button type="button" class="linklike" data-lang="${l}">${LANG_NAMES[l]}</button>`,
     ).join(" · ");
 
+    const badge = versionBadgeAttrs();
     this.innerHTML = `
       <div class="setup">
         <div class="setup-head">
@@ -111,7 +113,7 @@ export class Setup extends HTMLElement {
           <div class="names">${this.nameField()}</div>
         </fieldset>
         <button class="primary start">${T.start}</button>
-        <p class="setup-version">${T.version(__APP_VERSION__, __BUILD_DATE__)}</p>
+        <p class="setup-version"><button type="button" class="linklike${badge.cls}" style="${badge.style}" data-act="changelog" title="${T.changelog}">${T.version(__APP_VERSION__, __BUILD_DATE__)}</button></p>
         <p class="setup-lang">${langLinks}</p>
       </div>`;
 
@@ -138,6 +140,9 @@ export class Setup extends HTMLElement {
     );
     this.querySelector('[data-act="scores"]')!.addEventListener("click", () => {
       this.dispatchEvent(new CustomEvent("open-highscores", { bubbles: true }));
+    });
+    this.querySelector('[data-act="changelog"]')!.addEventListener("click", () => {
+      this.dispatchEvent(new CustomEvent("open-changelog", { bubbles: true }));
     });
     this.querySelector(".start")!.addEventListener("click", () => {
       this.dispatchEvent(
